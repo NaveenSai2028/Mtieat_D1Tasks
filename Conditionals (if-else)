@@ -1,0 +1,26 @@
+import java.util.Scanner;
+
+public class EvenOddAndLeapYear {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Even or Odd
+        System.out.print("Enter an integer: ");
+        int num = sc.nextInt();
+        if (num % 2 == 0) {
+            System.out.println(num + " is Even.");
+        } else {
+            System.out.println(num + " is Odd.");
+        }
+
+        // Leap Year Checker
+        System.out.print("Enter a year: ");
+        int year = sc.nextInt();
+        if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) {
+            System.out.println(year + " is a Leap Year.");
+        } else {
+            System.out.println(year + " is NOT a Leap Year.");
+        }
+        sc.close();
+    }
+}
