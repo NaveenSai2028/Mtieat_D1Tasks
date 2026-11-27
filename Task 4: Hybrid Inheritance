@@ -1,0 +1,45 @@
+class Device {
+    String powerSource;
+
+    public void turnOn() {
+        System.out.println("Device powered on");
+    }
+}
+
+class Mobile extends Device {
+    double screenSize;
+
+    public void makeCall() {
+        System.out.println("Making a call from " + screenSize + "\" screen...");
+    }
+}
+
+class Android extends Mobile {
+    public void openPlayStore() {
+        System.out.println("Opening Google Play Store...");
+    }
+}
+
+class iPhone extends Mobile {
+    public void openAppStore() {
+        System.out.println("Opening Apple App Store...");
+    }
+}
+
+public class DeviceTest {
+    public static void main(String[] args) {
+        Android androidPhone = new Android();
+        androidPhone.powerSource = "Battery";
+        androidPhone.screenSize = 6.5;
+        androidPhone.turnOn();
+        androidPhone.makeCall();
+        androidPhone.openPlayStore();
+
+        iPhone applePhone = new iPhone();
+        applePhone.powerSource = "Battery";
+        applePhone.screenSize = 6.1;
+        applePhone.turnOn();
+        applePhone.makeCall();
+        applePhone.openAppStore();
+    }
+}
