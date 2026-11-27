@@ -1,0 +1,30 @@
+import java.util.Scanner;
+
+public class ArrayMinMaxAvg {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter array size N: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+        System.out.println("Enter " + n + " integers:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int min = arr[0];
+        int max = arr[0];
+        int sum = 0;
+
+        for (int val : arr) {
+            if (val < min) min = val;
+            if (val > max) max = val;
+            sum += val;
+        }
+
+        System.out.println("Smallest Element: " + min);
+        System.out.println("Largest Element: " + max);
+        System.out.println("Average: " + ((double) sum / n));
+        sc.close();
+    }
+}
