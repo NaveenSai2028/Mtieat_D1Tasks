@@ -1,0 +1,36 @@
+class Person {
+    String name;
+
+    public void displayPerson() {
+        System.out.println("Name: " + name);
+    }
+}
+
+class Employee extends Person {
+    int employeeId;
+
+    public void displayEmployee() {
+        System.out.println("Employee ID: " + employeeId);
+    }
+}
+
+class Manager extends Employee {
+    String department;
+
+    public void displayManager() {
+        System.out.println("Department: " + department);
+    }
+}
+
+public class ManagerTest {
+    public static void main(String[] args) {
+        Manager mgr = new Manager();
+        mgr.name = "Naveen";
+        mgr.employeeId = 501;
+        mgr.department = "AI & Data Science";
+
+        mgr.displayPerson();
+        mgr.displayEmployee();
+        mgr.displayManager();
+    }
+}
