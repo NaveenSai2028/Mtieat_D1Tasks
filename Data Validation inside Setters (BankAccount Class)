@@ -1,0 +1,55 @@
+class BankAccount {
+    private String accountHolder;
+    private double balance;
+
+    public BankAccount(String accountHolder, double balance) {
+        this.accountHolder = accountHolder;
+        setBalance(balance);
+    }
+
+    public String getAccountHolder() {
+        return accountHolder;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public void setBalance(double balance) {
+        if (balance < 0) {
+            System.out.println("Invalid balance");
+        } else {
+            this.balance = balance;
+        }
+    }
+
+    public void deposit(double amount) {
+        if (amount > 0) {
+            balance += amount;
+            System.out.println("Deposited: " + amount + " | New Balance: " + balance);
+        } else {
+            System.out.println("Invalid deposit amount");
+        }
+    }
+
+    public void withdraw(double amount) {
+        if (amount <= 0) {
+            System.out.println("Invalid withdrawal amount");
+        } else if (amount > balance) {
+            System.out.println("Insufficient balance! Current Balance: " + balance);
+        } else {
+            balance -= amount;
+            System.out.println("Withdrawn: " + amount + " | Remaining Balance: " + balance);
+        }
+    }
+}
+
+public class BankAccountTest {
+    public static void main(String[] args) {
+        BankAccount acc = new BankAccount("Naveen", 5000.0);
+        acc.setBalance(-200.0); // Prints "Invalid balance", keeps 5000.0
+        System.out.println("Balance after invalid set: " + acc.getBalance());
+        acc.withdraw(6000.0);   // Prevented
+        acc.withdraw(1500.0);   // Allowed
+    }
+}
